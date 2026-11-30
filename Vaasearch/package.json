@@ -1,0 +1,24 @@
+{
+  "name": "nivaas",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "concurrently -n mongo,server,client -c yellow,blue,green \"npm -w server run mongo\" \"npm -w server run dev\" \"npm -w client run dev\"",
+    "mongo": "npm -w server run mongo",
+    "build": "npm -w server run build && npm -w client run build",
+    "typecheck": "npm -w server run typecheck && npm -w client run typecheck",
+    "lint": "npm -w server run lint && npm -w client run lint",
+    "test": "npm -w server run test && npm -w client run test",
+    "seed": "npm -w server run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
